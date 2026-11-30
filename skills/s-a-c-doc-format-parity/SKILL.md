@@ -7,7 +7,7 @@ tableOfContents:
 type: reference
 tags: [agents, documentation]
 created: 2026-08-09
-updated: 2026-10-25
+updated: 2026-11-30
 name: s-a-c-doc-format-parity
 ---
 
@@ -65,6 +65,7 @@ resource: <URI>                        # optional; canonical asset URI
 - `related` edges reference the workspace's stable document identifier under one of two namespaces: `docs/<id>` for edges inside `~/docs`, `wiki/<id>` for portable edges to OKF concepts outside it. `<id>` is the path-derived numeric prefix (see `s-a-c-doc-tree-prefixes` §1.1).
 - `resource` names the canonical URI of the primary asset an `entity` or `reference` document describes; omit it elsewhere.
 - `tableOfContents` is no longer part of the shared contract. The docs-site schema keeps it optional with its `{minHeadingLevel: 2, maxHeadingLevel: 3}` default; a file carries it only when deviating from that default. Other renderer-specific keys require an explicit allowlist.
+- Never backslash-escape `[` or `]` in YAML frontmatter. Write native YAML flow lists such as `tags: [deployment, operations]` and `related: [docs/0501, docs/0507]`, never `\[...\]` (which YAML parses as a literal string rather than a list).
 
 - **Markdown (`.md`):** Put YAML frontmatter before the body and before the H1.
 - **HTML (`.html`):** Put an equivalent comment block immediately before `<!DOCTYPE html>`, with no bytes or markup between the comment and doctype; same fields, same order.
