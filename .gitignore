@@ -9,3 +9,6 @@
 
 # Node (reserved in case tooling is added later)
 node_modules/
+
+# graphify local index (machine-local, generated; the README calls it tooling output)
+graphify-out/
