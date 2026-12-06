@@ -20,14 +20,24 @@ Two companion skills typically apply:
 Read the workspace-wiring skill for environment-specific details. Read the usage
 skill when any substrate MCP tool is called.
 
-## Task-store boundary
+## Boundaries
 
-| System | Use for |
-| --- | --- |
-| **Task tracker** (issue tracker / `bd`-equivalent) | Tasks, issues, blockers, project tracking in this repo |
-| **Governed memory substrate** | Governed agent-memory recall via MCP in a scoped namespace (`<PLACEHOLDER: namespace>`) |
+Memory has four roles. Each role has one home. Task state has none of them.
 
-Do not store task state in the memory substrate. Do not use the task tracker as a
+| Role | What it holds | Reached by |
+| --- | --- | --- |
+| Project facts | The wiring of this repository | `<PLACEHOLDER: the document that owns each subject>` |
+| Lessons | What went wrong, and how to recognise it | `<PLACEHOLDER: lessons tool>` |
+| Knowledge of record | Notes that a person or a project cites | `<PLACEHOLDER: knowledge tool, which files a proposal>` |
+| Host memory | The session notes of one agent host | `<PLACEHOLDER: the memory store of that host>` |
+| Task tracker | Tasks, issues, blockers, project planning | `<PLACEHOLDER: tracker>` |
+
+Name the role each tool fills, and let each repository declare the tool. Tools
+vary over time and by project. A repository declares its tracker in its
+`docs/agents/issue-tracker.md`, for example
+`<PLACEHOLDER: tracker profile, such as linear, github, or beads-local>`.
+
+Do not store task state in a memory store. Do not use the task tracker as a
 substitute for substrate recall.
 
 ## Endpoints

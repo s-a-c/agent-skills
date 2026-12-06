@@ -7,7 +7,7 @@ tableOfContents:
 type: reference
 tags: [agents, documentation]
 created: 2026-08-09
-updated: 2026-08-09
+updated: 2026-12-06
 name: s-a-c-software-doc-lifecycle
 ---
 
@@ -47,7 +47,7 @@ An area may be omitted, merged, or deferred only when it is genuinely inapplicab
 When a `/wayfinder` skill is present, read its `SKILL.md` and follow it for an effort that is broad, materially uncertain, or expected to require multiple sessions before a buildable plan is possible. Use it when the destination, decision frontier, or dependencies cannot yet be stated sharply enough for an ordinary plan.
 
 - Review the project's existing research and documentation before charting a map.
-- Use the repository's documented issue tracker. The Wayfinder map is the planning index; its child tickets resolve individual decisions. Keep answers in their resolving tickets and link documentation assets as evidence rather than duplicating them in the map.
+- Use the repository's tracker profile, declared in its `docs/agents/issue-tracker.md`. The Wayfinder map is the planning index; its child tickets resolve individual decisions. Keep answers in their resolving tickets and link documentation assets as evidence rather than duplicating them in the map.
 - Include the applicable lifecycle areas and domain skills in the map's `## Notes`, so each session knows which evidence and decisions govern the next ticket.
 - Let newly resolved decisions graduate only the now-specific parts of the fog into tickets. Respect Wayfinder's one-ticket-per-session and native dependency workflow.
 

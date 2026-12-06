@@ -18,7 +18,8 @@ description: Check the project agent-config before any git write operation and s
 > - Print exactly: "Skipping git operation (auto_commit: false)."
 > - Continue with the rest of the task (non-git steps still execute)
 >
-> If `auto_commit: true` (or key is absent): proceed normally.
+> If `auto_commit: true` (or key is absent): the gate does not block the
+> operation. The repository's git policy still decides whether it is authorized.
 
 This applies everywhere — inside skills, workflows, and any ad-hoc actions.
 No exceptions.
@@ -28,6 +29,10 @@ No exceptions.
 The gate reads the project's agent-config file. The conventional name is
 `.agents/config.yml`; a repository may document a different path or key name in
 its `AGENTS.md`. When the file or key is absent, treat `auto_commit` as `true`.
+
+The gate answers one question: does this setting block the operation? The
+closest applicable instructions still own the git policy. A write that they do
+not authorize waits, whatever `auto_commit` says.
 
 ## Always Allowed (read-only)
 
